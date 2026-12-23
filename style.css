@@ -104,6 +104,7 @@ select {
   .hero-text h1 {
     font-size: clamp(3rem, 7vw, 6rem);
     line-height: 0.98;
+    color: #1a1a1a;
     letter-spacing: -0.02em;
     text-align: left;
     margin-top: 0;
@@ -485,6 +486,24 @@ select {
 
 .kpmg-title {
   color: #00338d;
+}
+
+#about .experience-row--product .experience-media {
+  justify-self: center;
+  align-self: center;
+}
+
+#about .experience-row--product .experience-media-link {
+  display: block;
+}
+
+#about .experience-row--product .experience-photo {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 460px;
+  margin: 0 auto;
+  object-fit: contain;
 }
 
 .skills-interests {
@@ -3395,7 +3414,14 @@ body.menu-open .nav-toggle-bar:nth-child(3) {
 .crossover-title { color: #d2571f; }
 
 /* ---- Home: 4th & Long featured row ---- */
+.experience-row--product .experience-meta {
+  align-items: center;
+}
+
 .experience-badge {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.2;
   padding: 0.15rem 0.55rem;
   border: 1px solid rgba(217, 154, 30, 0.45);
   border-radius: 999px;
@@ -3702,10 +3728,4 @@ body.menu-open .nav-toggle-bar:nth-child(3) {
   .experience-row--product .stat-strip--mini {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-
-/* 4th & Long home image: show the full screenshot, no cropping */
-#about .experience-row--product .experience-photo {
-  height: auto;
-  object-fit: contain;
 }
