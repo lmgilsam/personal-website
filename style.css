@@ -488,6 +488,10 @@ select {
   color: #00338d;
 }
 
+.project-detail .project-meta-strip .stat-value--live {
+  color: #0f8f4f;
+}
+
 #about .experience-row--product .experience-media {
   justify-self: center;
   align-self: center;
@@ -3611,6 +3615,8 @@ body.menu-open .nav-toggle-bar:nth-child(3) {
   align-items: center;
   gap: 1.25rem;
   margin-top: 1.25rem;
+  margin-left: auto;
+  margin-right: auto;
   max-width: 760px;
 }
 
