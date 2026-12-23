@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200..700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4th &amp; Long | Leonardo Gil Samanez</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="menu.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a class="nav-brand" href="index.html">LMGS</a>
+    <nav>
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="photography.html">Photography</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact Me</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+  </header>
+
+  <main class="project-detail">
+    <div class="project-detail-masthead">
+      <div class="project-detail-ghost" aria-hidden="true">DRIVE</div>
+      <a href="projects.html" class="back-link">&larr; Back to Projects</a>
+      <p class="project-detail-eyebrow">Product &middot; 2026 &middot; 4thandlong.io</p>
+      <h1 class="project-detail-title"><span class="fal-title">4th <span class="fal-amp">&amp;</span> Long</span></h1>
+      <p class="project-detail-lede">A daily NFL trivia game where the rarest correct answers gain the most yards. I designed, built, and launched it, then grew it with what real players did.</p>
+      <div class="project-meta-strip stat-strip">
+        <div class="stat">
+          <span class="stat-label">Role</span>
+          <span class="stat-value">Founder &amp; Developer</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Skill</span>
+          <span class="stat-value">Product Ownership &amp; AI Agents</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Launched</span>
+          <span class="stat-value">Nov 2026</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Status</span>
+          <span class="stat-value">Live</span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="project-featured-image project-featured-image--screen">
+      <img src="projects/4thandlong/featured.jpg" alt="4th &amp; Long home screen: The Daily Drive, with offense and defense modes">
+    </figure>
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">01 / Overview</p>
+      <div class="project-overview-grid">
+        <p class="lede-inline">Seven plays, a 25-second play clock, and one rule that changes everything: the rarer your correct answer, the more yards you gain.</p>
+        <p class="project-section-body">Every day brings seven new prompts, and every answer is scored against how the rest of the crowd answered, so knowing the deep cut beats knowing the obvious name. I built it to find out whether a niche daily game could earn a real audience, then kept improving it from what players actually did.</p>
+      </div>
+    </section>
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">02 / Traction</p>
+      <p class="project-section-body">Results from the first seven weeks after launch.</p>
+      <div class="project-outcome-grid blurb-grid">
+        <div class="outcome-card">
+          <span class="outcome-number">8,800+</span>
+          <span class="outcome-label">Players</span>
+          <p class="outcome-body">Unique players reached in the first seven weeks after launch.</p>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-number">24,000+</span>
+          <span class="outcome-label">Games Played</span>
+          <p class="outcome-body">Drives completed across the daily game and practice modes.</p>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-number">1,100+</span>
+          <span class="outcome-label">Peak Daily Players</span>
+          <p class="outcome-body">Highest single-day audience in the first seven weeks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">03 / Autonomous Agents</p>
+      <p class="project-section-body">A trivia game is only as good as its answer key. I designed two autonomous Claude agents, each driven by custom Skills, to keep that answer key accurate without me reviewing every miss by hand.</p>
+      <p class="flow-label">Answer review</p>
+      <div class="flow">
+        <div class="flow-node">
+          <span class="flow-kicker">Input</span>
+          <span class="flow-name">Missed player answers</span>
+          <p>Answers the game marked wrong, queued for a second look.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-node flow-node--accent">
+          <span class="flow-kicker">Agent 1</span>
+          <span class="flow-name">Answer Review Agent</span>
+          <p>Claude, guided by custom Skills, checks each miss against the facts database.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-split">
+        <div class="flow-node flow-node--dark">
+            <span class="flow-kicker">Outcome</span>
+            <span class="flow-name">Verified fix shipped</span>
+            <p>312 fixes pushed to production.</p>
+          </div>
+        <div class="flow-node">
+            <span class="flow-kicker">Outcome</span>
+            <span class="flow-name">Escalated to me</span>
+            <p>357 judgment calls sent for human review.</p>
+          </div>
+        </div>
+      </div>
+      <p class="flow-label">Rarity pipeline</p>
+      <div class="flow">
+        <div class="flow-node">
+          <span class="flow-kicker">Input</span>
+          <span class="flow-name">168,000+ player answers</span>
+          <p>Combined with NFL roster data.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-node flow-node--accent">
+          <span class="flow-kicker">Agent 2</span>
+          <span class="flow-name">Nightly Rarity Agent</span>
+          <p>Recalculates how rare each answer really is.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-node flow-node--dark">
+          <span class="flow-kicker">Outcome</span>
+          <span class="flow-name">2,577 tiers reclassified</span>
+          <p>Low-risk changes applied automatically each night.</p>
+        </div>
+      </div>
+      <p class="flow-caption">First 10 days of the review agent: 3,892 missed answers reviewed across 30 runs.</p>
+    </section>
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">04 / Balancing With Data</p>
+      <p class="project-section-body">Almost no drives were reaching the end zone, so I rebalanced the scoring model using data from 9,200+ games.</p>
+      <div class="compare">
+        <div class="compare-card">
+          <span class="compare-value">0.7%</span>
+          <span class="compare-label">Touchdown rate before</span>
+        </div>
+        <div class="compare-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="compare-card compare-card--after">
+          <span class="compare-value">9.0%</span>
+          <span class="compare-label">Touchdown rate after</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">05 / How It Ships</p>
+      <p class="project-section-body">Every feature goes through a test link review before it reaches production, and a daily voiced recap reel of each drive is generated automatically.</p>
+      <div class="stack-chips">
+        <span class="stack-chip">TypeScript</span>
+        <span class="stack-chip">React</span>
+        <span class="stack-chip">Supabase (Postgres)</span>
+        <span class="stack-chip">Vercel</span>
+        <span class="stack-chip">Claude Code</span>
+        <span class="stack-chip">Agent Skills</span>
+        <span class="stack-chip">ElevenLabs</span>
+      </div>
+    </section>
+
+    <blockquote class="project-pullquote project-pullquote--fal scroll-reveal reveal">Ship it small, watch what players actually do, then let the data decide what changes next.</blockquote>
+
+    <section class="project-section project-download-section scroll-reveal reveal">
+      <a
+        href="https://4thandlong.io"
+        class="project-cta"
+        target="_blank"
+        rel="noopener"
+      ><i class="fa-solid fa-football"></i>Play Today&#39;s Drive</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Leonardo Gil Samanez &nbsp;|&nbsp; LMGS</p>
+  </footer>
+
+  <script src="scroll-reveal.js" defer></script>
+</body>
+</html>

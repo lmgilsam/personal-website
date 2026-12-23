@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200..700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clock-In Transaction System | Leonardo Gil Samanez</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="menu.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a class="nav-brand" href="index.html">LMGS</a>
+    <nav>
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="photography.html">Photography</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact Me</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+  </header>
+
+  <main class="project-detail">
+    <div class="project-detail-masthead">
+      <div class="project-detail-ghost" aria-hidden="true">CLOCK</div>
+      <a href="projects.html" class="back-link">&larr; Back to Projects</a>
+      <p class="project-detail-eyebrow">Course Project &middot; Fall 2026 &middot; MIS 3371</p>
+      <h1 class="project-detail-title"><span class="clockin-title">Clock-In Transaction System</span></h1>
+      <p class="project-detail-lede">An employee clock-in system that validates every submission as a transaction, built by a five-person team in Transaction Processing Systems. I led the project and set up its AWS backend.</p>
+      <div class="project-meta-strip stat-strip">
+        <div class="stat">
+          <span class="stat-label">Role</span>
+          <span class="stat-value">Project Lead</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Skill</span>
+          <span class="stat-value">Cloud Architecture &amp; Team Leadership</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Team</span>
+          <span class="stat-value">5-person team</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Timeframe</span>
+          <span class="stat-value">Fall 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="project-featured-image project-featured-image--screen">
+      <img src="projects/clockin/featured.jpg" alt="Clock-In employee submission form with live clock and confirmation lookup">
+    </figure>
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">01 / Overview</p>
+      <div class="project-overview-grid">
+        <p class="lede-inline">A clock-in is a transaction: it has to be validated, recorded exactly once, and traceable later.</p>
+        <p class="project-section-body">Our team built the full transaction flow, from the time-entry form an employee sees to the record stored in the database. As project lead I wrote the requirements, user stories, and request state definitions for a three-tier design, ran the milestones, and built the backend and the time-entry front end.</p>
+      </div>
+    </section>
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">02 / Architecture</p>
+      <p class="project-section-body">A serverless backend on AWS: no servers to manage, and each request is handled and stored independently.</p>
+      <div class="flow">
+        <div class="flow-node">
+          <span class="flow-kicker">Presentation</span>
+          <span class="flow-name">Time-Entry Front End</span>
+          <p>Hosted on AWS Amplify.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-node">
+          <span class="flow-kicker">Routing</span>
+          <span class="flow-name">API Gateway</span>
+          <p>Receives each clock-in request.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-node flow-node--accent">
+          <span class="flow-kicker">Logic</span>
+          <span class="flow-name">AWS Lambda</span>
+          <p>Node.js validation applies the business rules.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-node flow-node--dark">
+          <span class="flow-kicker">Data</span>
+          <span class="flow-name">DynamoDB</span>
+          <p>Stores every transaction with a confirmation number.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">03 / Business Rules</p>
+      <p class="project-section-body">The validation logic checks active status, duplicate submissions, and a 15-minute window around the scheduled shift, then returns one of three states with a reason. A 9-case test suite covers every path.</p>
+      <div class="project-outcome-grid blurb-grid">
+        <div class="outcome-card">
+          <span class="outcome-number outcome-number--small outcome-number--accepted">Accepted</span>
+          <span class="outcome-label">Recorded</span>
+          <p class="outcome-body">An active employee clocking in once, within 15 minutes of the scheduled shift start.</p>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-number outcome-number--small outcome-number--flagged">Flagged</span>
+          <span class="outcome-label">Needs review</span>
+          <p class="outcome-body">Outside the 15-minute window. A comment is required and the entry goes to the manager.</p>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-number outcome-number--small outcome-number--rejected">Rejected</span>
+          <span class="outcome-label">Not recorded</span>
+          <p class="outcome-body">An inactive employee or a duplicate clock-in. The system returns the reason.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">04 / Leading the Team</p>
+      <div class="project-outcome-grid blurb-grid">
+        <div class="outcome-card">
+          <span class="outcome-number">5</span>
+          <span class="outcome-label">Team Members</span>
+          <p class="outcome-body">Coordinated a five-person group from requirements through deployment.</p>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-number">31 / 61</span>
+          <span class="outcome-label">Commits</span>
+          <p class="outcome-body">My share of the team&#39;s commits across backend, front end, and documentation.</p>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-number">9 / 9</span>
+          <span class="outcome-label">Tests Passing</span>
+          <p class="outcome-body">Validation test cases covering accepted, flagged, and rejected paths.</p>
+        </div>
+      </div>
+    </section>
+
+    <blockquote class="project-pullquote project-pullquote--clockin scroll-reveal reveal">A transaction is only as trustworthy as the rules that decide it.</blockquote>
+
+    <section class="project-section project-download-section scroll-reveal reveal">
+      <a
+        href="https://main.d1fd7oulthz7lt.amplifyapp.com/"
+        class="project-cta"
+        target="_blank"
+        rel="noopener"
+      ><i class="fa-solid fa-arrow-up-right-from-square"></i>Try the Live App</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Leonardo Gil Samanez &nbsp;|&nbsp; LMGS</p>
+  </footer>
+
+  <script src="scroll-reveal.js" defer></script>
+</body>
+</html>

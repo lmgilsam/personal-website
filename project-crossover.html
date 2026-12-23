@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200..700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Crossover | Leonardo Gil Samanez</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="menu.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a class="nav-brand" href="index.html">LMGS</a>
+    <nav>
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="photography.html">Photography</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact Me</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+  </header>
+
+  <main class="project-detail">
+    <div class="project-detail-masthead">
+      <div class="project-detail-ghost" aria-hidden="true">SEED</div>
+      <a href="projects.html" class="back-link">&larr; Back to Projects</a>
+      <p class="project-detail-eyebrow">Browser Game &middot; In Development &middot; 2026</p>
+      <h1 class="project-detail-title"><span class="crossover-title">Crossover</span></h1>
+      <p class="project-detail-lede">A basketball strategy game I am building with a co-developer, engineered so that every game can be replayed exactly from a single seed.</p>
+      <div class="project-meta-strip stat-strip">
+        <div class="stat">
+          <span class="stat-label">Role</span>
+          <span class="stat-value">Co-Creator &amp; Lead Developer</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Skill</span>
+          <span class="stat-value">Software Engineering &amp; Testing</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Stack</span>
+          <span class="stat-value">JavaScript, Node.js</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Started</span>
+          <span class="stat-value">Oct 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREENSHOT: add <figure class="project-featured-image project-featured-image--screen"> here once screenshots arrive -->
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">01 / Overview</p>
+      <div class="project-overview-grid">
+        <p class="lede-inline">Strategy games live or die on balance, and balance is impossible to tune if you cannot reproduce a game.</p>
+        <p class="project-section-body">Crossover runs on a deterministic, seeded simulation engine. The codebase has grown to about 15,000 lines of JavaScript across 22 modules, and every result can be replayed from its seed, which makes bugs reproducible and balance changes measurable.</p>
+      </div>
+    </section>
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">02 / Architecture</p>
+      <p class="project-section-body">The engine is split into layers that each do one job, so game logic never depends on what is on screen.</p>
+      <div class="flow">
+        <div class="flow-node">
+          <span class="flow-kicker">Layer 1</span>
+          <span class="flow-name">Data</span>
+          <p>Players, teams, and ratings.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-node flow-node--accent">
+          <span class="flow-kicker">Layer 2</span>
+          <span class="flow-name">Pure Rules</span>
+          <p>Deterministic functions with no side effects.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-node">
+          <span class="flow-kicker">Layer 3</span>
+          <span class="flow-name">State</span>
+          <p>Advances the game from a seed, step by step.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-node flow-node--dark">
+          <span class="flow-kicker">Layer 4</span>
+          <span class="flow-name">UI</span>
+          <p>Renders the state and sends player choices back in.</p>
+        </div>
+      </div>
+      <p class="flow-caption">Same seed in, same game out: every run can be replayed exactly.</p>
+    </section>
+
+    <section class="project-section scroll-reveal reveal">
+      <p class="section-marker">03 / Testing and Workflow</p>
+      <div class="project-outcome-grid blurb-grid">
+        <div class="outcome-card">
+          <span class="outcome-number">9</span>
+          <span class="outcome-label">Test Suites</span>
+          <p class="outcome-body">Dependency-free Node.js suites covering the rules and simulation layers.</p>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-number">1,000</span>
+          <span class="outcome-label">Runs per Difficulty</span>
+          <p class="outcome-body">Automated test bots play full games to calibrate balance at each level.</p>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-number">20+</span>
+          <span class="outcome-label">Features Shipped</span>
+          <p class="outcome-body">Delivered through pull requests while directing AI coding agents.</p>
+        </div>
+      </div>
+    </section>
+
+    <blockquote class="project-pullquote project-pullquote--crossover scroll-reveal reveal">If a game cannot be replayed, it cannot be balanced.</blockquote>
+
+    <section class="project-section project-download-section scroll-reveal reveal">
+      <a
+        href="projects.html"
+        class="project-cta"
+      ><i class="fa-solid fa-arrow-left"></i>Back to Projects</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Leonardo Gil Samanez &nbsp;|&nbsp; LMGS</p>
+  </footer>
+
+  <script src="scroll-reveal.js" defer></script>
+</body>
+</html>
