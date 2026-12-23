@@ -3703,3 +3703,9 @@ body.menu-open .nav-toggle-bar:nth-child(3) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* 4th & Long home image: show the full screenshot, no cropping */
+#about .experience-row--product .experience-photo {
+  height: auto;
+  object-fit: contain;
+}
